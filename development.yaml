@@ -1,0 +1,19 @@
+version: '3'
+
+#volumes:
+#  database_data:
+
+services:
+  usersdb:
+    image: mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
+      - ./data:/var/lib/mysql
+  adminer:
+    image: adminer
+    ports:
+      - "8088:8080"

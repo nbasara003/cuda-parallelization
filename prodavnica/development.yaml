@@ -1,0 +1,23 @@
+networks:
+  abdulah:
+
+services:
+  ganache:
+    image: trufflesuite/ganache-cli
+    command: >
+      --deterministic
+      --accounts 10
+      --defaultBalanceEther 1000
+    networks:
+      - abdulah
+  keygen:
+    image: keygen:v1
+    networks:
+      - abdulah
+    depends_on:
+      - ganache
+    environment:
+      - OWNER_ADDRESS=0xcD0DcBf4EF28f349D4132743766a886b18BE0DcA
+  
+  
+  

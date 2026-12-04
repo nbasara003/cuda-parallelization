@@ -1,0 +1,9 @@
+docker compose -f deployment.yaml up
+docker compose -f deployment.yaml down
+docker build -f auth.dockerfile --tag auth:v1 .
+
+cd prodavnica jer baca error nz zasto
+prodavnica % docker build -f customer.dockerfile --tag customer:v1 .
+prodavnica % docker build -f vlasnik.dockerfile --tag vlasnik:v1 .
+prodavnica % docker build -f courier.dockerfile --tag courier:v1 .
+docker compose -f projekat.yaml {up (--build) | down}

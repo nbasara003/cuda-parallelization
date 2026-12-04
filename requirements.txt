@@ -1,0 +1,7 @@
+flask
+flask-sqlalchemy
+pymysql
+cryptography
+flask-jwt-extended
+flask-migrate
+sqlalchemy

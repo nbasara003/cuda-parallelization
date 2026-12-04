@@ -1,0 +1,31 @@
+version: '3'
+
+
+volumes:
+  database_data:
+  prodavnica_data:
+
+services:
+  usersdb:
+    image: mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
+      - database_data:/var/lib/mysql
+  adminer:
+    image: adminer
+    ports:
+      - "8088:8080"
+  auth:
+    image: auth:v1
+    ports:
+      - "5001:5001"
+    environment:
+      - DATABASE_URL=usersdb
+      - DATABASE_USER=root
+      - DATABASE_PASSWORD=root
+      - DATABASE_NAME=users
+      - HOST=0.0.0.0
